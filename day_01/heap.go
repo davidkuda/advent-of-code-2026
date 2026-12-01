@@ -4,25 +4,51 @@ type Freq struct {
 	val, freq int
 }
 
-type FreqHeap []Freq
+type FreqMinHeap []Freq
 
-func (h FreqHeap) Len() int {
+func (h FreqMinHeap) Len() int {
     return len(h)
 }
 
-func (h FreqHeap) Less(i, j int) bool {
+func (h FreqMinHeap) Less(i, j int) bool {
     return h[i].freq < h[j].freq
 }
 
-func (h FreqHeap) Swap(i, j int) {
+func (h FreqMinHeap) Swap(i, j int) {
     h[i], h[j] = h[j], h[i]
 }
 
-func (h *FreqHeap) Push(x any) {
+func (h *FreqMinHeap) Push(x any) {
     *h = append(*h, x.(Freq))
 }
 
-func (h *FreqHeap) Pop() any {
+func (h *FreqMinHeap) Pop() any {
+    old := *h
+    n := len(old)
+    x := old[n-1]
+    *h = old[:n-1]
+    return x
+}
+
+type FreqMaxHeap []Freq
+
+func (h FreqMaxHeap) Len() int {
+    return len(h)
+}
+
+func (h FreqMaxHeap) Less(i, j int) bool {
+    return h[i].freq > h[j].freq
+}
+
+func (h FreqMaxHeap) Swap(i, j int) {
+    h[i], h[j] = h[j], h[i]
+}
+
+func (h *FreqMaxHeap) Push(x any) {
+    *h = append(*h, x.(Freq))
+}
+
+func (h *FreqMaxHeap) Pop() any {
     old := *h
     n := len(old)
     x := old[n-1]

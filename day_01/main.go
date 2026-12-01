@@ -40,7 +40,7 @@ func main() {
 		frequency[num]++
 	}
 
-	h := &FreqHeap{}
+	h := &FreqMinHeap{}
 
 	for i, n := range frequency {
 		f := Freq{i, n}
@@ -57,4 +57,28 @@ func main() {
 	product := (*h)[0].val * (*h)[1].val * (*h)[2].val
 	fmt.Println("this is the product of the three numbers:")
 	fmt.Println(product)
+
+	// second star of the day: use a max heap instead:
+
+	maxHeap := &FreqMaxHeap{}
+
+	for i, n := range frequency {
+		if n == 0 {
+			continue
+		}
+
+		f := Freq{i, n}
+		heap.Push(maxHeap, f)
+
+		if maxHeap.Len() > 3 {
+			heap.Pop(maxHeap)
+		}
+	}
+
+	fmt.Println("these are the three least frequent numbers:")
+	fmt.Println(*maxHeap)
+
+	product2 := (*maxHeap)[0].val * (*maxHeap)[1].val * (*maxHeap)[2].val
+	fmt.Println("this is the product of the three numbers:")
+	fmt.Println(product2)
 }
