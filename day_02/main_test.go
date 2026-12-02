@@ -26,3 +26,27 @@ func TestTravelDistance(t *testing.T) {
 		t.Logf("correct: %s => %d", test.input, test.expected)
 	}
 }
+
+func TestMaxDistance(t *testing.T) {
+	var tests = []struct {
+		input    string
+		expected int
+	}{
+		// rybryb => rrbbyy
+		{"yvyvo", 25},
+		{"rybryb", 32},
+		{"vrvbvg", 33},
+		{"groovyyoyo", 55},
+		{"roygbvroygbvroygbv", 103},
+	}
+
+	for _, test := range tests {
+		t.Log("---------------------------------------")
+		t.Log("testing maxDistance with", test.input)
+		sol := maxDistance([]byte(test.input))
+		if sol != test.expected {
+			t.Fatalf("%s: expected %d, got %d", test.input, test.expected, sol)
+		}
+		t.Logf("correct: %s => %d", test.input, test.expected)
+	}
+}
