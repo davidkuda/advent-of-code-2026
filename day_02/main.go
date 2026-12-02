@@ -17,17 +17,23 @@ func main() {
 	fmt.Println("travel distance:", sol)
 }
 
+// The waypoints appear in a repeating pattern of six colors:
+// - red (r)
+// - orange (o)
+// - yellow (y)
+// - green (g)
+// - blue (b)
+// - violet (v)
+//
+// The robot starts at a red waypoint.
 func travelDistance(chars []byte) int {
+	// start at r:
+	chars = append([]byte{'r'}, chars...)
 
-	// The waypoints appear in a repeating pattern of six colors:
-	// - red (r)
-	// - orange (o)
-	// - yellow (y)
-	// - green (g)
-	// - blue (b)
-	// - violet (v)
-	//
-	// The robot starts at a red waypoint.
+	// input can have invisible LF control character (ASCII 10 or 0xA)
+	if chars[len(chars)-1] == 10 {
+		chars = chars[:len(chars)-1]
+	}
 
 	for i, b := range chars {
 		switch b {
@@ -43,10 +49,11 @@ func travelDistance(chars []byte) int {
 			chars[i] = 4
 		case 'v':
 			chars[i] = 5
+		default:
+			fmt.Printf("bad input, received byte=%v\n", chars[i])
+			os.Exit(1)
 		}
 	}
-
-	fmt.Println(chars)
 
 	left, right := 0, 1
 
@@ -55,18 +62,16 @@ func travelDistance(chars []byte) int {
 	var addition int
 
 	for right < len(chars) {
-		fmt.Printf("left=%d right=%d\n", chars[left], chars[right])
 		if chars[left] < chars[right] {
 			addition = int(chars[right]) - int(chars[left])
 		} else {
 			addition = int(chars[right]) - int(chars[left]) + 6
 		}
 
-		fmt.Printf("addition=%d\n", addition)
-
 		steps += addition
 
-		left++; right++
+		left++
+		right++
 	}
 
 	return steps

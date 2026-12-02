@@ -9,10 +9,13 @@ func TestTravelDistance(t *testing.T) {
 		input    string
 		expected int
 	}{
-		{"robbvb", 16},
-		{"rroygbv", 11},
-		{"rvbgyor", 30},
-		{"rvvvvvv", 35},
+		{"obbvb", 16},
+		{"roygbv", 11},
+		{"vbgyor", 30},
+		{"vvvvvv", 35},
+		{"roggyrgyoyvyy", 50},
+		//   {"r o g g y r g y o y v y y", 35},
+			// 6 1 2 6 5 4 3 5 5 1 4 3 6 = 51
 	}
 
 	for _, test := range tests {
