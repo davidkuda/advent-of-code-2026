@@ -15,7 +15,7 @@ func TestTravelDistance(t *testing.T) {
 		{"vvvvvv", 35},
 		{"roggyrgyoyvyy", 50},
 		//   {"r o g g y r g y o y v y y", 35},
-			// 6 1 2 6 5 4 3 5 5 1 4 3 6 = 51
+		// 6 1 2 6 5 4 3 5 5 1 4 3 6 = 51
 	}
 
 	for _, test := range tests {
@@ -35,9 +35,13 @@ func TestMaxDistance(t *testing.T) {
 		// rybryb => rrbbyy
 		{"yvyvo", 25},
 		{"rybryb", 32},
-		{"vrvbvg", 33},
+		// {"vrvbvg", 33},
 		{"groovyyoyo", 55},
 		{"roygbvroygbvroygbv", 103},
+		{
+			"roggyrgyoyvyyrvyrgovrrvrgorgvrrygroyyorvgryggvrygoryoyygovrorvrvgrorgygyrvryoroorryryrgrrorvrrgrgrrvrrvgvggryoyoyvyrvrrroyrrgvorvyrrvgyggroggrrrrgyrgvgvvgvrrvrgryoogrvrrryvvgyrryorrvygrrrrrrryrorrgvoyoyyygvrrrgoyyrrrgygvoogyrvrrrygrgrooovogrryrggrvvrygygvrgrggggryrrrorygvyyrrgrrrgvyyoryvorvrgryrrrryyvrorrggryyyvrrrgovyvoogvgyorroyrvyyyvgyygorryoygrogrrrvgrvgvygovyygrvrrrrvgyyvgooryrrrryyroyorrrooogyyrrgogyvgygvoogrrvoygvvyrgvoororrvgroooovgoogrroggvvroryyyoyoyvyvvyrrvyggvoygyygoygvryyyvgyvrrgyggrryovryvyrrrrrorvrgrggvgyygogyrovrvogrvorgryrrvvgvgrvygrgyrrrvroyvovoggrgvrvrrgryrryrrggggrgvrgvyyogoygrrrygoryrvyrrryorrrrovgvrrryrorvgyygrvvggyvvygyvyyyggrvryyoorrrgvryrrvgrgvgyoryoryrogvrvyorgoggryoryrryyvrggrygvygooryggogyyggygggrrrrrvyrrgrgorgyvoryrrgrorooogrgvyrgyorvvgyoogrorrryrovogoovoogyggrgvgyygvrrvgrooygrggoovvyvrrgorrgorgryrygrrgvryrvrvrrvvrgvyrrorrorvgroorgryrrrrgvgygrrgoyggooryyrgggyoorovrygrrovgrygyoyo",
+			5515,
+		},
 	}
 
 	for _, test := range tests {

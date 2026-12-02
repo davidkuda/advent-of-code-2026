@@ -13,8 +13,11 @@ func main() {
 	}
 
 	sol := travelDistance(chars)
-
 	fmt.Println("travel distance:", sol)
+
+	max := maxDistance(chars)
+	fmt.Println("max distance:", max)
+
 }
 
 // The waypoints appear in a repeating pattern of six colors:
@@ -62,6 +65,11 @@ func travelDistance(chars []byte) int {
 func maxDistance(chars []byte) int {
 	// start at r:
 	chars = append([]byte{'r'}, chars...)
+
+	// input can have invisible LF control character (ASCII 10 or 0xA)
+	if chars[len(chars)-1] == 10 {
+		chars = chars[:len(chars)-1]
+	}
 
 	fmt.Println(string(chars))
 	intRepresentation(chars)
