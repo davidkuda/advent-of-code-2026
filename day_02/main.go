@@ -93,7 +93,7 @@ func maxDistance(chars []byte) int {
 	} else {
 		for i, val := range frequency {
 			if val > 0 {
-				addition = 5-i
+				addition = 5 - i
 				break
 			}
 		}
@@ -110,7 +110,7 @@ func maxDistance(chars []byte) int {
 		for frequency[l] == 0 {
 			l++
 		}
-		r = l+1
+		r = l + 1
 		for r < len(frequency) && frequency[r] == 0 {
 			r++
 		}
@@ -118,7 +118,7 @@ func maxDistance(chars []byte) int {
 			break
 		}
 		// now we have a span that we can add:
-		addition = 6-(r-l)
+		addition = 6 - (r - l)
 		fmt.Printf("next addition: %d\n", addition)
 		distance += addition
 		l = r
