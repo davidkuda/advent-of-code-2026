@@ -77,6 +77,17 @@ func TestFindSquares(t *testing.T) {
 			},
 			30,
 		},
+		// test 6:
+		{
+			[][]byte{
+				[]byte("#.###"),
+				[]byte(".##.#"),
+				[]byte("##.##"),
+				[]byte(".#.#."),
+				[]byte(".##.#"),
+			},
+			1,
+		},
 	}
 
 	var fail bool
@@ -86,6 +97,8 @@ func TestFindSquares(t *testing.T) {
 		if n != test.expected {
 			fail = true
 			t.Logf("test %d: wrong number of squares: got=%d expected=%d", i, n, test.expected)
+		} else {
+			t.Logf("test %d passed!", i)
 		}
 	}
 	if fail {

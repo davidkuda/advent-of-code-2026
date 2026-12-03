@@ -5,8 +5,13 @@ func findSquares(matrix [][]byte) int {
 
 	var top, bottom, left, right int
 
-	for top = 0; top < len(matrix)-1; top++ {
-		for left = 0; left < len(matrix[0])-1; left++ {
+	for top = 0; top < len(matrix); top++ {
+
+		for left = 0; left < len(matrix[0]); left++ {
+			if matrix[top][left] != '#' {
+				continue
+			}
+
 			bottom = top + 1
 			right = left + 1
 			for bottom < len(matrix) && right < len(matrix[0]) {
