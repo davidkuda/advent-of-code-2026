@@ -9,12 +9,6 @@ func main() {
 	chars := readInput()
 	matrix := toMatrix(chars)
 
-	// for _, row := range matrix {
-	// 	fmt.Println(row)
-	// }
-	fmt.Println("rows:", len(matrix))
-	fmt.Println("cols:", len(matrix[0]))
-
 	sol := findSquares(matrix)
 	fmt.Printf("there are %d squares in the given input.\n", sol)
 }

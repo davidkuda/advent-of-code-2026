@@ -4,6 +4,37 @@ import (
 	"fmt"
 )
 
+func findSquares(matrix [][]byte) int {
+	fmt.Println("--------------")
+	fmt.Println("findSquares():")
+	var sol int
+
+	var top, bottom, left, right int
+
+	for top = 0; top < len(matrix)-1; top++ {
+		fmt.Println("===================")
+		fmt.Println("top:", top)
+		for left = 0; left < len(matrix[0])-1; left++ {
+			fmt.Println("-------------------")
+			fmt.Println("left:", left)
+			bottom = top + 1
+			right = left + 1
+			fmt.Printf("bottom: %d/%d\n", bottom, len(matrix)-1)
+			fmt.Printf("right: %d/%d\n", right, len(matrix[0])-1)
+			for bottom < len(matrix) && right < len(matrix[0]) {
+				fmt.Println("checking square:", top, bottom, left, right)
+				if isRectangle(matrix, top, bottom, left, right) {
+					sol++
+				}
+				bottom++
+				right++
+			}
+		}
+	}
+
+	return sol
+}
+
 func findRectangles(matrix [][]byte) int {
 	fmt.Println("---------------------------")
 	fmt.Println("findRectangles:")

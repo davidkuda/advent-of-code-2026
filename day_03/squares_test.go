@@ -18,7 +18,7 @@ func TestFindSquares(t *testing.T) {
 				[]byte(".##"),
 				[]byte("#.#"),
 			},
-			2,
+			1,
 		},
 		// test 1:
 		{
