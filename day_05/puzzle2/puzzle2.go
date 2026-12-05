@@ -27,13 +27,12 @@ func main() {
 
 // this solves puzzle 2 of day 5:
 func solve(operations []func(string) string) int {
-	resultSet := make(map[string]bool)
-	visited := make(map[string]int)
+	visited := make(map[string]bool)
 
-	dfs(operations, resultSet, visited, "0", 0)
+	dfs(operations, visited, "0", 0)
 
 	var sum int
-	for key, _ := range resultSet {
+	for key := range visited {
 		sum += atoi(key)
 	}
 
@@ -42,25 +41,18 @@ func solve(operations []func(string) string) int {
 
 func dfs(
 	ops []func(string) string,
-	resultSet map[string]bool,
-	visited map[string]int,
+	visited map[string]bool,
 	result string,
 	depth int,
 ) {
-	if depth == 9 {
+	if visited[result] {
 		return
 	}
-
-	if previousDepth, ok := visited[result]; ok && previousDepth <= depth {
-		return
-	}
-
-	visited[result] = depth
+	visited[result] = true
 
 	for _, op := range ops {
 		next := op(result)
-		resultSet[next] = true
-		dfs(ops, resultSet, visited, next, depth+1)
+		dfs(ops, visited, next, depth+1)
 	}
 }
 
