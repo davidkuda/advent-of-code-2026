@@ -21,13 +21,18 @@ func main() {
 		multiplySeven,
 	}
 
+	sol := solve(operations)
+	fmt.Println("sum of all numbers:", sol)
+}
+
+func solve(operations []func(string) string) int {
 	resultSet := make(map[string]bool)
 
 	var combinations int
 	// we expect n**k combinations -> 9**3 -> 729
 	// where n is number of available options (9)
 	// and k is number of positions (3)
-	expectedNumberOfCombinations := 729
+	expectedNumberOfCombinations := pow(len(operations), 3)
 
 	for _, o0 := range operations {
 		for _, o1 := range operations {
@@ -47,7 +52,7 @@ func main() {
 		sum += atoi(key)
 	}
 
-	fmt.Println("sum of all numbers:", sum)
+	return sum
 }
 
 func divideByThree(num string) string {
@@ -82,9 +87,7 @@ func appendSix(num string) string {
 }
 
 func backspace(num string) string {
-	if num == "" {
-		return ""
-	} else if num == "0" || len(num) == 1 {
+	if num == "0" || len(num) == 1 {
 		return "0"
 	} else {
 		return num[:len(num)-1]
@@ -92,10 +95,7 @@ func backspace(num string) string {
 }
 
 func replaceOneWithNine(num string) string {
-	if num == "" {
-		return ""
-	}
-	return strings.ReplaceAll(num, "0", "9")
+	return strings.ReplaceAll(num, "1", "9")
 }
 
 func octal(num string) string {
@@ -113,4 +113,14 @@ func atoi(s string) int {
 		fmt.Printf("failed to convert string to int string=%q: %v\n", s, err)
 	}
 	return i
+}
+
+func pow(n, k int) int {
+    result := 1
+
+    for range k {
+        result *= n
+    }
+
+    return result
 }
