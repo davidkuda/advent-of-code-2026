@@ -16,7 +16,7 @@ func main() {
 }
 
 type graph struct {
-	adj  [][]int
+	adj  []map[int]bool
 	size int
 }
 
@@ -30,7 +30,10 @@ func inputToGraph(inputFile string) *graph {
 	lines := strings.Split(string(b), "\n")
 
 	g := graph{}
-	g.adj = make([][]int, len(lines)+2)
+	g.adj = make([]map[int]bool, len(lines)+2)
+	for i := range g.adj {
+		g.adj[i] = make(map[int]bool)
+	}
 
 	for _, line := range lines {
 		if len(line) == 0 {
@@ -51,7 +54,10 @@ func inputToGraph(inputFile string) *graph {
 				fmt.Printf("could not convert ascii to int with edgeStr=%v: %v\n", edgeStr, err)
 				os.Exit(1)
 			}
-			g.adj[vertex] = append(g.adj[vertex], edge)
+			g.adj[vertex][edge] = true
+
+			// since undirected graph, we need to add the edge to the other vertex, too.
+			g.adj[edge][vertex] = true
 		}
 	}
 
