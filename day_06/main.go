@@ -1,0 +1,59 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	fmt.Println("Adjacency List:")
+	g := inputToGraph("test_input.txt")
+	for i, v := range g.adj {
+		fmt.Printf("%4d: %v\n", i, v)
+	}
+}
+
+type graph struct {
+	adj  [][]int
+	size int
+}
+
+func inputToGraph(inputFile string) *graph {
+	b, err := os.ReadFile(inputFile)
+	if err != nil {
+		fmt.Printf("could not read file %s: %v\n", inputFile, err)
+		os.Exit(1)
+	}
+
+	lines := strings.Split(string(b), "\n")
+
+	g := graph{}
+	g.adj = make([][]int, len(lines)+2)
+
+	for _, line := range lines {
+		if len(line) == 0 {
+			continue
+		}
+		// two elements: left ist vertex, right are edges
+		split := strings.Split(line, "-")
+
+		vertex, err := strconv.Atoi(split[0])
+		if err != nil {
+			fmt.Printf("could not convert ascii to int with input=%v: %v\n", split[0], err)
+			os.Exit(1)
+		}
+
+		for edgeStr := range strings.SplitSeq(split[1], ",") {
+			edge, err := strconv.Atoi(edgeStr)
+			if err != nil {
+				fmt.Printf("could not convert ascii to int with edgeStr=%v: %v\n", edgeStr, err)
+				os.Exit(1)
+			}
+			g.adj[vertex] = append(g.adj[vertex], edge)
+		}
+	}
+
+	return &g
+}
