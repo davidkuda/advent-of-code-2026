@@ -13,6 +13,41 @@ func main() {
 	for i, v := range g.adj {
 		fmt.Printf("%4d: %v\n", i, v)
 	}
+
+	removals := make(map[int]bool)
+
+	countOfMiddleNodes := 0
+	for i, v := range g.adj {
+		if len(v) == 2 || len(v) == 3 {
+			clear(g.adj[i])
+			g.adj[i] = nil
+			removals[i] = true
+		} else if len(v) == 4 {
+			countOfMiddleNodes++
+		}
+	}
+
+	if countOfMiddleNodes == 1 {
+		fmt.Println("We found the middle node of the square:")
+		for i, v := range g.adj {
+			if len(v) == 4 {
+				fmt.Println("the middle node is:", i)
+				return
+			}
+		}
+	}
+
+	for _, v := range g.adj {
+		for key := range v {
+			if removals[key] {
+				delete(v, key)
+			}
+		}
+	}
+
+	for i, v := range g.adj {
+		fmt.Printf("%4d: %v\n", i, v)
+	}
 }
 
 type graph struct {
