@@ -8,45 +8,39 @@ import (
 )
 
 func main() {
-	fmt.Println("Adjacency List:")
-	g := inputToGraph("test_input.txt")
-	for i, v := range g.adj {
-		fmt.Printf("%4d: %v\n", i, v)
-	}
+	g := inputToGraph("input.txt")
 
 	removals := make(map[int]bool)
 
-	countOfMiddleNodes := 0
-	for i, v := range g.adj {
-		if len(v) == 2 || len(v) == 3 {
-			clear(g.adj[i])
-			g.adj[i] = nil
-			removals[i] = true
-		} else if len(v) == 4 {
-			countOfMiddleNodes++
-		}
-	}
-
-	if countOfMiddleNodes == 1 {
-		fmt.Println("We found the middle node of the square:")
+	for {
+		countOfMiddleNodes := 0
 		for i, v := range g.adj {
-			if len(v) == 4 {
-				fmt.Println("the middle node is:", i)
-				return
+			if len(v) == 2 || len(v) == 3 {
+				clear(g.adj[i])
+				g.adj[i] = nil
+				removals[i] = true
+			} else if len(v) == 4 {
+				countOfMiddleNodes++
 			}
 		}
-	}
 
-	for _, v := range g.adj {
-		for key := range v {
-			if removals[key] {
-				delete(v, key)
+		if countOfMiddleNodes == 1 {
+			fmt.Println("We found the middle node of the square:")
+			for i, v := range g.adj {
+				if len(v) == 4 {
+					fmt.Println("the middle node is:", i)
+					return
+				}
 			}
 		}
-	}
 
-	for i, v := range g.adj {
-		fmt.Printf("%4d: %v\n", i, v)
+		for _, v := range g.adj {
+			for key := range v {
+				if removals[key] {
+					delete(v, key)
+				}
+			}
+		}
 	}
 }
 
@@ -65,7 +59,7 @@ func inputToGraph(inputFile string) *graph {
 	lines := strings.Split(string(b), "\n")
 
 	g := graph{}
-	g.adj = make([]map[int]bool, len(lines)+2)
+	g.adj = make([]map[int]bool, 2100)
 	for i := range g.adj {
 		g.adj[i] = make(map[int]bool)
 	}
