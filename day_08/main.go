@@ -27,8 +27,8 @@ func main() {
 
 	for stringLength < passwordStart+passwordLength {
 
-		for i, j := left, stringLength; i < right; i, j = i+1, j+1 {
-			extension[j] = extension[i]
+		for i:= left; i < right; i++ {
+			extension[stringLength] = extension[i]
 			stringLength++
 		}
 
