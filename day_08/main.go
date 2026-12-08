@@ -7,14 +7,45 @@ import (
 )
 
 func main() {
-	fmt.Println("hello world")
-
 	inputS := "abcde"
 	input := []byte(inputS)
 
-	sol := solve1(input)
+	sol := solve2(input)
 	fmt.Println("solution:", sol)
 
+}
+
+func solve2(input []byte) string {
+	passwordStart := 60
+	passwordLength := 8
+
+	var iterations int
+	extension := input
+
+	for {
+		extension = extend(extension, iterations, iterations+1)
+		if len(extension) > passwordStart + passwordLength {
+			break
+		}
+		iterations++
+	}
+
+	return string(extension[passwordStart:passwordLength])
+}
+
+func extend(input []byte, start int, by int) []byte {
+	extension := make([]byte, len(input)+by)
+	copy(extension, input)
+
+	end := len(input)
+	for i := range by {
+		extension[end] = input[start+i]
+		end++
+	}
+
+	fmt.Println(string(extension))
+
+	return extension
 }
 
 func solve1(input []byte) string {
