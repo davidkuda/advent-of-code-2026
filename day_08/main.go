@@ -24,13 +24,13 @@ func solve2(input []byte) string {
 
 	for {
 		extension = extend(extension, iterations, iterations+1)
-		if len(extension) > passwordStart + passwordLength {
+		if len(extension) > passwordStart+passwordLength {
 			break
 		}
 		iterations++
 	}
 
-	return string(extension[passwordStart:passwordLength])
+	return string(extension[passwordStart-1 : passwordStart+passwordLength-1])
 }
 
 func extend(input []byte, start int, by int) []byte {
@@ -41,6 +41,13 @@ func extend(input []byte, start int, by int) []byte {
 	for i := range by {
 		extension[end] = input[start+i]
 		end++
+	}
+
+	left, right := len(input), end-1
+	for left < right {
+		extension[left], extension[right] = extension[right], extension[left]
+		left++
+		right--
 	}
 
 	fmt.Println(string(extension))
@@ -64,7 +71,7 @@ func solve1(input []byte) string {
 
 	for stringLength < passwordStart+passwordLength {
 
-		for i:= right; i > left; i-- {
+		for i := right; i > left; i-- {
 			extension[stringLength] = extension[i]
 			stringLength++
 		}
