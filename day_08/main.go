@@ -1,16 +1,14 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 )
 
 func main() {
-	inputS := "abcde"
+	inputS := "gwcsktvn"
 	input := []byte(inputS)
-	passwordStart := 60
-	passwordLength := 8
+	passwordStart := 100000000000000 + 1573
+	passwordLength := 16
 
 	sol := solve2(input, passwordStart, passwordLength)
 	fmt.Println("solution:", sol)
@@ -50,43 +48,39 @@ func extend(input []byte, start int, by int) []byte {
 		right--
 	}
 
-	fmt.Println(string(extension))
-
 	return extension
 }
 
-func solve1(input []byte) string {
-	left, right := 0, 1
-
-	passwordStart := 60
-	passwordLength := 8
-
-	extension := make([]byte, 100)
+func solve1(input []byte, passwordStart, passwordLength int) string {
+	extension := make([]byte, len(input)+passwordStart+passwordLength*2)
 	copy(extension, input)
 
-	reader := bufio.NewReader(os.Stdin)
+	var left, right, iteration, end int
 
-	stringLength := len(input)
-	iterations := 0
+	// left position, goes one to left with each iteration
+	left = 0
 
-	for stringLength < passwordStart+passwordLength {
+	// right end of span, span grows by one with each iteration
+	right = 0
 
-		for i := right; i > left; i-- {
-			extension[stringLength] = extension[i]
-			stringLength++
+	iteration = 0
+
+	// where to append the characters
+	end = len(input)
+
+	for end < passwordStart+passwordLength {
+		left = iteration
+		right = left + iteration + 1
+
+		for r := right; r > left; r-- {
+			extension[end] = extension[r-1]
+			end++
 		}
-
-		left++
-		iterations++
-		right += iterations
 
 		fmt.Println(string(extension))
 
-		reader.ReadString('\n')
+		iteration++
 	}
 
-	fmt.Println(extension)
-	sol := extension[passwordStart : passwordStart+passwordLength]
-
-	return string(sol)
+	return string(extension[passwordStart-1 : passwordStart+passwordLength-1])
 }
