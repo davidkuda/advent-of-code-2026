@@ -9,15 +9,15 @@ import (
 func main() {
 	inputS := "abcde"
 	input := []byte(inputS)
+	passwordStart := 60
+	passwordLength := 8
 
-	sol := solve2(input)
+	sol := solve2(input, passwordStart, passwordLength)
 	fmt.Println("solution:", sol)
 
 }
 
-func solve2(input []byte) string {
-	passwordStart := 60
-	passwordLength := 8
+func solve2(input []byte, passwordStart, passwordLength int) string {
 
 	var iterations int
 	extension := input
