@@ -12,6 +12,12 @@ func main() {
 	inputS := "abcde"
 	input := []byte(inputS)
 
+	sol := solve1(input)
+	fmt.Println("solution:", sol)
+
+}
+
+func solve1(input []byte) string {
 	left, right := 0, 1
 
 	passwordStart := 60
@@ -27,7 +33,7 @@ func main() {
 
 	for stringLength < passwordStart+passwordLength {
 
-		for i:= left; i < right; i++ {
+		for i:= right; i > left; i-- {
 			extension[stringLength] = extension[i]
 			stringLength++
 		}
@@ -43,5 +49,6 @@ func main() {
 
 	fmt.Println(extension)
 	sol := extension[passwordStart : passwordStart+passwordLength]
-	fmt.Println(string(sol))
+
+	return string(sol)
 }
